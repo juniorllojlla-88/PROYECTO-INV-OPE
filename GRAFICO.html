@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método Gráfico - Investigación Operativa</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+min-height: 100vh;
+font-family: 'Inter', sans-serif;
+background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+color: #f8fafc;
+padding: 25px;
+}
+
+.container {
+max-width: 1050px;
+margin: auto;
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid rgba(255, 255, 255, 0.08);
+backdrop-filter: blur(10px);
+padding: 30px;
+border-radius: 24px;
+box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+font-family: 'Poppins', sans-serif;
+text-align: center;
+color: #ffffff;
+margin-bottom: 25px;
+letter-spacing: -0.5px;
+}
+
+h3 {
+font-family: 'Poppins', sans-serif;
+color: #38bdf8;
+margin-top: 25px;
+margin-bottom: 12px;
+}
+
+input, select, button {
+padding: 12px;
+border-radius: 8px;
+border: 1px solid rgba(255, 255, 255, 0.15);
+background: rgba(0, 0, 0, 0.2);
+color: #ffffff;
+font-family: 'Inter', sans-serif;
+font-size: 15px;
+transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+outline: none;
+border-color: #38bdf8;
+box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+input {
+width: 100%;
+}
+
+select {
+background: #1e293b;
+}
+
+select option {
+background: #1e293b;
+color: white;
+}
+
+button {
+cursor: pointer;
+font-weight: 600;
+font-family: 'Poppins', sans-serif;
+}
+
+button:hover {
+transform: translateY(-2px);
+}
+
+.btn-inicio {
+background: rgba(255, 255, 255, 0.05);
+color: white;
+border: 1px solid rgba(255, 255, 255, 0.15);
+padding: 10px 20px;
+border-radius: 10px;
+}
+
+.btn-inicio:hover {
+background: #38bdf8;
+color: #0f172a;
+border-color: #38bdf8;
+}
+
+.secondary {
+background: rgba(255, 255, 255, 0.1);
+color: white;
+border: none;
+}
+
+.secondary:hover {
+background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-submit {
+width: 100%;
+margin-top: 25px;
+padding: 16px;
+background: #38bdf8;
+color: #0f172a;
+border: none;
+font-size: 16px;
+font-weight: 700;
+border-radius: 12px;
+}
+
+.btn-submit:hover {
+background: #0ea5e9;
+box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+}
+
+.setup-box {
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid rgba(255, 255, 255, 0.08);
+padding: 20px;
+border-radius: 12px;
+margin-bottom: 20px;
+}
+
+.setup-row {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.setup-row input {
+width: 100px;
+text-align: center;
+}
+
+/* --- AJUSTE DE ESPACIADO EN FUNCIÓN OBJETIVO --- */
+.grid-row {
+display: grid;
+grid-template-columns: 110px 1fr 40px 1fr 40px 85px 1fr;
+gap: 12px; /* Más espacio entre columnas */
+align-items: center;
+margin-bottom: 12px;
+}
+
+.grid-cell {
+min-width: 0;
+}
+
+.restriction-row {
+background: rgba(255, 255, 255, 0.02);
+padding: 12px;
+border: 1px solid rgba(255, 255, 255, 0.05);
+border-radius: 10px;
+margin-bottom: 10px;
+}
+
+.non-negativity-box {
+background: rgba(56, 189, 248, 0.1);
+color: #38bdf8;
+padding: 15px;
+border-radius: 10px;
+margin-top: 15px;
+border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.resultado {
+margin-top: 30px;
+padding: 25px;
+border-radius: 16px;
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.resultado h2 {
+font-family: 'Poppins', sans-serif;
+margin-top: 0;
+color: #ffffff;
+margin-bottom: 15px;
+}
+
+.paso-titulo {
+font-weight: bold;
+color: #38bdf8;
+margin-top: 20px;
+margin-bottom: 10px;
+display: block;
+font-size: 15px;
+}
+
+.tabla-resultados {
+width: 100%;
+border-collapse: collapse;
+margin-top: 15px;
+border-radius: 10px;
+overflow: hidden;
+}
+
+.tabla-resultados th,
+.tabla-resultados td {
+padding: 12px;
+text-align: center;
+border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+color: #e2e8f0;
+}
+
+.tabla-resultados th {
+background: rgba(0, 0, 0, 0.3);
+font-family: 'Poppins', sans-serif;
+color: #94a3b8;
+font-size: 13px;
+}
+
+.ganador {
+background: rgba(34, 197, 94, 0.15);
+color: #4ade80;
+font-weight: bold;
+}
+
+.canvas-container {
+background: #ffffff;
+border-radius: 14px;
+padding: 15px;
+margin-top: 15px;
+margin-bottom: 25px; /* Separación extra antes del paso 4 */
+overflow-x: auto;
+box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+canvas {
+display: block;
+margin: auto;
+max-width: 100%;
+}
+
+.box-paso {
+background: rgba(0, 0, 0, 0.2);
+border: 1px solid rgba(255, 255, 255, 0.05);
+padding: 15px;
+border-radius: 8px;
+margin-bottom: 10px;
+line-height: 1.6;
+font-size: 14px;
+color: #cbd5e1;
+}
+
+.solucion-final {
+background: rgba(34, 197, 94, 0.15) !important;
+border: 1px solid rgba(34, 197, 94, 0.3);
+color: #dcfce7;
+padding: 15px;
+border-radius: 8px;
+margin-top: 20px;
+font-size: 15px;
+}
+
+@media(max-width:700px) {
+body { padding: 10px; }
+.container { padding: 18px; }
+.grid-row { grid-template-columns: 90px 1fr 30px 1fr 30px 65px 1fr; gap: 8px; }
+input, select { padding: 8px; font-size: 13px; }
+.tabla-resultados th, .tabla-resultados td { padding: 8px; font-size: 12px; }
+}
+</style>
+
+<style id="visual-refresh-v2">
+
+/* REDISEÑO VISUAL V2 — solo estilos */
+:root{--accent:#38bdf8;--accent2:#22d3ee;--line:rgba(125,211,252,.19)}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(14,165,233,.18),transparent 38%),radial-gradient(ellipse at 90% 90%,rgba(34,211,238,.08),transparent 35%),#070e1b!important;padding:clamp(12px,3vw,28px)!important}
+.container{max-width:1080px!important;padding:clamp(18px,3.8vw,38px)!important;background:linear-gradient(145deg,rgba(17,30,49,.97),rgba(9,18,32,.96))!important;border:1px solid rgba(56,189,248,.22)!important;border-radius:24px!important;box-shadow:0 24px 75px rgba(0,0,0,.52),0 0 35px rgba(56,189,248,.06)!important;position:relative!important;overflow:hidden!important}
+.container:before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,#38bdf8,transparent)}
+h1,h2{font-weight:700!important;letter-spacing:-.035em!important}h1{font-size:clamp(22px,3.6vw,32px)!important;text-shadow:0 0 24px rgba(56,189,248,.12)}
+.setup-box,.ingreso-box,.restriction-row,.resultado,.resultado-optimo,.box-paso{background:linear-gradient(145deg,rgba(24,42,66,.8),rgba(12,23,39,.72))!important;border:1px solid rgba(148,163,184,.15)!important;border-radius:16px!important;box-shadow:inset 0 1px rgba(255,255,255,.025)!important}
+.setup-box,.ingreso-box{padding:20px!important;margin-top:18px!important}
+button,.btn-inicio,.btn-submit,.btn-calcular,.btn-limpiar,.btn-add-rest{min-height:42px!important;border-radius:11px!important;font-weight:600!important;letter-spacing:.025em!important;transition:all .18s ease!important}
+.btn-inicio{background:rgba(56,189,248,.09)!important;border:1px solid rgba(56,189,248,.32)!important;color:#bae6fd!important;padding:10px 16px!important}
+.btn-submit{background:linear-gradient(135deg,#38bdf8,#22d3ee)!important;color:#07111f!important;box-shadow:0 7px 22px rgba(56,189,248,.16)!important}
+button:hover,.btn-inicio:hover,.btn-submit:hover,.btn-calcular:hover,.btn-limpiar:hover,.btn-add-rest:hover{transform:translateY(-2px)!important;filter:brightness(1.08)!important;box-shadow:0 8px 25px rgba(56,189,248,.13)!important}
+input,select{min-height:42px!important;background:#0a1424!important;border:1px solid rgba(148,163,184,.23)!important;border-radius:10px!important;color:#f8fafc!important;padding:9px 12px!important}
+input:focus,select:focus{outline:none!important;border-color:#38bdf8!important;box-shadow:0 0 0 3px rgba(56,189,248,.12)!important}
+.non-negativity-box,.vars-box{background:rgba(56,189,248,.055)!important;border:1px solid rgba(56,189,248,.18)!important;border-radius:13px!important;padding:14px!important}
+.paso-titulo{display:inline-block!important;margin:20px 0 10px!important;color:#67e8f9!important;font-size:12px!important;font-weight:700!important;letter-spacing:.09em!important}
+.box-paso{padding:15px!important;line-height:1.75!important}
+.canvas-container,.grafico-box{background:#0b1525!important;border:1px solid rgba(56,189,248,.2)!important;border-radius:16px!important;overflow:hidden!important;padding:12px!important}
+table{border-collapse:separate!important;border-spacing:0!important;border-radius:12px!important;overflow:hidden!important}th{background:rgba(56,189,248,.1)!important;color:#bae6fd!important}td,th{border-color:rgba(148,163,184,.15)!important;padding:11px 12px!important}tr.ganador, tr.fila-optima{background:rgba(34,197,94,.10)!important}
+.solucion-final{border:1px solid rgba(34,197,94,.3)!important;background:linear-gradient(145deg,rgba(22,101,52,.12),rgba(12,23,39,.75))!important;border-radius:16px!important;padding:18px!important}
+@media(max-width:650px){.container{padding:16px!important}.setup-row,.grid-row{gap:8px!important}.setup-box,.ingreso-box{padding:14px!important}table{font-size:12px!important}th,td{padding:8px!important}}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div style="text-align:right; margin-bottom:15px;">
+<a href="index.html">
+<button type="button" class="btn-inicio">
+VOLVER AL INICIO
+</button>
+</a>
+</div>
+
+<h1>MÉTODO GRÁFICO</h1>
+
+<!-- CONFIGURACIÓN DE RESTRICCIONES -->
+<div class="setup-box">
+<div class="setup-row">
+<label for="cantidad" style="font-weight: 500;">
+Cantidad de restricciones:
+</label>
+<input type="number" id="cantidad" value="2" min="1" max="10">
+<button type="button" class="secondary" onclick="definirRestricciones()">
+Definir
+</button>
+</div>
+</div>
+
+<!-- FORMULARIO PRINCIPAL -->
+<form id="formulario">
+
+<h3>Función Objetivo</h3>
+
+<div class="grid-row">
+<div class="grid-cell">
+<select id="tipo">
+<option value="MAX">Max Z =</option>
+<option value="MIN">Min Z =</option>
+</select>
+</div>
+<div class="grid-cell">
+<input type="number" id="c1" step="any" required>
+</div>
+<div class="grid-cell" style="text-align:center; color:#94a3b8;">
+x₁ +
+</div>
+<div class="grid-cell">
+<input type="number" id="c2" step="any" required>
+</div>
+<div class="grid-cell" style="text-align:center; color:#94a3b8;">
+x₂
+</div>
+<div></div>
+<div></div>
+</div>
+
+<h3>Restricciones</h3>
+<div id="restricciones-container"></div>
+
+<div class="non-negativity-box">
+<strong>Condiciones de frontera:</strong> x₁ ≥ 0, x₂ ≥ 0
+</div>
+
+<button type="submit" class="btn-submit">
+PROCESAR DATOS
+</button>
+</form>
+
+<!-- RESULTADOS -->
+<div id="resultados"></div>
+
+</div>
+<script>
+
+function definirRestricciones() {
+const cantidad = parseInt(document.getElementById("cantidad").value);
+if (cantidad < 1 || cantidad > 10 || isNaN(cantidad)) {
+alert("Ingrese entre 1 y 10 restricciones.");
+return;
+}
+const contenedor = document.getElementById("restricciones-container");
+contenedor.innerHTML = "";
+
+for (let i = 1; i <= cantidad; i++) {
+const fila = document.createElement("div");
+fila.className = "grid-row restriction-row";
+fila.innerHTML = `
+<div style="color:#94a3b8;">R${i}:</div>
+<div><input type="number" id="A_${i}" step="any" required></div>
+<div style="text-align:center; color:#94a3b8;">x₁ +</div>
+<div><input type="number" id="B_${i}" step="any" required></div>
+<div style="text-align:center; color:#94a3b8;">x₂</div>
+<div>
+<select id="signo_${i}">
+<option value="<=">≤</option>
+<option value=">=">≥</option>
+<option value="=">=</option>
+</select>
+</div>
+<div><input type="number" id="C_${i}" step="any" required></div>
+`;
+contenedor.appendChild(fila);
+}
+}
+definirRestricciones();
+
+document.getElementById("formulario").addEventListener("submit", function(event) {
+event.preventDefault();
+resolver();
+});
+
+function formato(n) {
+return Number(n.toFixed(2)).toString();
+}
+
+function interseccion(a1, b1, c1, a2, b2, c2) {
+const determinante = a1*b2 - a2*b1;
+if (Math.abs(determinante) < 1e-10) return null;
+return { x: (c1*b2 - c2*b1) / determinante, y: (a1*c2 - a2*c1) / determinante };
+}
+
+function esFactible(punto, restricciones) {
+if (punto.x < -1e-8 || punto.y < -1e-8) return false;
+for (const r of restricciones) {
+const valor = r.a*punto.x + r.b*punto.y;
+if (r.signo === "<=" && valor > r.c + 1e-8) return false;
+if (r.signo === ">=" && valor < r.c - 1e-8) return false;
+if (r.signo === "=" && Math.abs(valor-r.c) > 1e-8) return false;
+}
+return true;
+}
+
+function agregarPunto(lista, punto) {
+if (!punto || !isFinite(punto.x) || !isFinite(punto.y)) return;
+const existe = lista.some(p => Math.abs(p.x-punto.x) < 1e-7 && Math.abs(p.y-punto.y) < 1e-7);
+if (!existe) lista.push(punto);
+}
+
+function resolver() {
+const tipo = document.getElementById("tipo").value;
+const c1 = parseFloat(document.getElementById("c1").value);
+const c2 = parseFloat(document.getElementById("c2").value);
+const cantidad = parseInt(document.getElementById("cantidad").value);
+
+let restricciones = [];
+for (let i = 1; i <= cantidad; i++) {
+restricciones.push({
+a: parseFloat(document.getElementById("A_"+i).value),
+b: parseFloat(document.getElementById("B_"+i).value),
+signo: document.getElementById("signo_"+i).value,
+c: parseFloat(document.getElementById("C_"+i).value),
+nombre: "R"+i
+});
+}
+
+const todas = [
+...restricciones,
+{a:1, b:0, signo:">=", c:0, nombre:"Eje x₂"},
+{a:0, b:1, signo:">=", c:0, nombre:"Eje x₁"}
+];
+
+let puntos = [];
+for (let i = 0; i < todas.length; i++) {
+for (let j = i+1; j < todas.length; j++) {
+const p = interseccion(todas[i].a, todas[i].b, todas[i].c, todas[j].a, todas[j].b, todas[j].c);
+if (p && esFactible(p, restricciones)) agregarPunto(puntos, p);
+}
+}
+
+if (puntos.length > 2) {
+const centroX = puntos.reduce((s,p) => s+p.x,0) / puntos.length;
+const centroY = puntos.reduce((s,p) => s+p.y,0) / puntos.length;
+puntos.sort((p1,p2) => Math.atan2(p1.y-centroY, p1.x-centroX) - Math.atan2(p2.y-centroY, p2.x-centroX));
+}
+
+let evaluados = puntos.map((p, index) => ({
+x: p.x, y: p.y, z: c1*p.x+c2*p.y, letra: String.fromCharCode(65 + index)
+}));
+
+let mejor = null;
+for (const p of evaluados) {
+if (mejor === null) mejor = p;
+else if ((tipo === "MAX" && p.z > mejor.z) || (tipo === "MIN" && p.z < mejor.z)) mejor = p;
+}
+
+mostrarResultados(tipo, c1, c2, restricciones, todas, evaluados, mejor, cantidad);
+dibujarGrafico(restricciones, evaluados, mejor);
+}
+
+function mostrarResultados(tipo, c1, c2, restricciones, todas, puntos, mejor, cantidad) {
+const contenedor = document.getElementById("resultados");
+if (puntos.length === 0) {
+contenedor.innerHTML = `<div class="resultado"><h2>Resultado</h2><p>No se encontraron vértices factibles.</p></div>`;
+return;
+}
+
+let html = `<div class="resultado">
+<h2>Resultados del Método Gráfico</h2>
+<p><strong>Función objetivo:</strong> ${tipo} Z = ${formato(c1)}x₁ + ${formato(c2)}x₂</p>`;
+
+// PASO 1
+html += `<span class="paso-titulo">PASO 1: IGUALAR RESTRICCIONES</span><div class="box-paso">`;
+restricciones.forEach((r, i) => {
+html += `R${i+1}: ${formato(r.a)}x₁ + ${formato(r.b)}x₂ = ${formato(r.c)}<br>`;
+});
+html += `No negatividad: x₁ = 0 , x₂ = 0</div>`;
+
+// PASO 2
+html += `<span class="paso-titulo">PASO 2: HALLAR PUNTOS PARA CADA RECTA</span><div style="display: flex; gap: 10px; flex-wrap: wrap;">`;
+restricciones.forEach((r, i) => {
+let p1 = r.b !== 0 ? `(0, ${formato(r.c/r.b)})` : "No corta";
+let p2 = r.a !== 0 ? `(${formato(r.c/r.a)}, 0)` : "No corta";
+html += `<div class="box-paso" style="flex: 1; min-width: 200px;">
+<strong>R${i+1}:</strong><br>
+x₁=0 → ${formato(r.b)}x₂ = ${formato(r.c)} → x₂ = ${formato(r.c/r.b)} → ${p1}<br>
+x₂=0 → ${formato(r.a)}x₁ = ${formato(r.c)} → x₁ = ${formato(r.c/r.a)} → ${p2}
+</div>`;
+});
+html += `</div>`;
+
+// PASO 3 - Gráfico (AHORA INCLUYE EL CANVAS AQUÍ)
+html += `<span class="paso-titulo">PASO 3: REGIÓN FACTIBLE Y GRÁFICO INTERACTIVO</span>
+<div class="canvas-container">
+<canvas id="grafico" width="700" height="450"></canvas>
+</div>`;
+
+// PASO 4 - Validación
+html += `<span class="paso-titulo">PASO 4: REGIÓN POLIGONAL (VALIDACIÓN DE PUNTOS DE PRUEBA)</span><div class="box-paso">`;
+restricciones.forEach((r, i) => {
+let evalStr = `${formato(r.a)}(0) + ${formato(r.b)}(0) = 0 + 0 = 0 ${r.signo} ${formato(r.c)}`;
+let esValido = (r.signo === "<=" && 0 <= r.c) || (r.signo === ">=" && 0 >= r.c) || (r.signo === "=" && 0 === r.c);
+html += `R${i+1} con (0,0): ${evalStr} → <strong>${esValido ? 'Verdadero' : 'Falso'}</strong><br>`;
+});
+html += `</div>`;
+
+// PASO 5 - Vértices
+html += `<span class="paso-titulo">PASO 5: PUNTOS EXTREMOS (VÉRTICES)</span><div class="box-paso">`;
+puntos.forEach(p => {
+html += `Vértice ${p.letra}: (${formato(p.x)}, ${formato(p.y)})<br>`;
+});
+html += `</div>`;
+
+// PASO 6 - Tabla
+html += `<span class="paso-titulo">PASO 6: EVALUAR FUNCIÓN OBJETIVO (Z = ${formato(c1)}x₁ + ${formato(c2)}x₂)</span>
+<table class="tabla-resultados">
+<tr><th>Vértice</th><th>x₁</th><th>x₂</th><th>Desglose Aritmético Abierto</th></tr>`;
+
+puntos.forEach(p => {
+const esMejor = mejor && Math.abs(p.x-mejor.x)<1e-7 && Math.abs(p.y-mejor.y)<1e-7;
+html += `
+<tr class="${esMejor ? 'ganador' : ''}">
+<td><strong>${p.letra}</strong></td>
+<td>${formato(p.x)}</td>
+<td>${formato(p.y)}</td>
+<td>Z = ${formato(c1)}(${formato(p.x)}) + ${formato(c2)}(${formato(p.y)}) = ${formato(c1*p.x)} + ${formato(c2*p.y)} = <strong>${formato(p.z)}</strong></td>
+</tr>
+`;
+});
+html += `</table>`;
+
+if (mejor) {
+html += `<div class="solucion-final">
+<strong>Solución óptima:</strong> Vértice ${mejor.letra} (${formato(mejor.x)}, ${formato(mejor.y)}) con Z = ${formato(mejor.z)}
+</div>`;
+}
+
+// Cerramos el div principal de resultado
+html += `</div>`;
+
+contenedor.innerHTML = html;
+}
+
+function dibujarGrafico(restricciones, puntos, mejor) {
+const canvas = document.getElementById("grafico");
+if (!canvas) return;
+const ctx = canvas.getContext("2d");
+const ancho = canvas.width, alto = canvas.height;
+ctx.clearRect(0,0,ancho,alto);
+
+let maxX = 10, maxY = 10;
+puntos.forEach(p => { maxX = Math.max(maxX, p.x+5); maxY = Math.max(maxY, p.y+5); });
+restricciones.forEach(r => {
+if (r.a !== 0) maxX = Math.max(maxX, r.c/r.a + 5);
+if (r.b !== 0) maxY = Math.max(maxY, r.c/r.b + 5);
+});
+
+// Redondear límites
+maxX = Math.ceil(maxX / 10) * 10;
+maxY = Math.ceil(maxY / 10) * 10;
+
+const margen = 50;
+const areaW = ancho - margen - 20, areaH = alto - margen - 20;
+const px = x => margen + (x/maxX)*areaW;
+const py = y => alto - margen - (y/maxY)*areaH;
+
+// Fondo blanco
+ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,ancho,alto);
+
+// Cuadrícula
+ctx.strokeStyle = "#f1f5f9"; ctx.lineWidth = 1;
+for (let i=0; i<=10; i++) {
+const x = (i/10)*maxX, y = (i/10)*maxY;
+ctx.beginPath(); ctx.moveTo(px(x),py(0)); ctx.lineTo(px(x),py(maxY)); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(px(0),py(y)); ctx.lineTo(px(maxX),py(y)); ctx.stroke();
+}
+
+// Ejes
+ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(px(0),py(0)); ctx.lineTo(px(maxX),py(0)); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(px(0),py(0)); ctx.lineTo(px(0),py(maxY)); ctx.stroke();
+
+// Números de Ejes
+ctx.fillStyle = "#64748b"; ctx.font = "12px Arial";
+for (let i=1; i<=5; i++) {
+const x = (i/5)*maxX, y = (i/5)*maxY;
+ctx.fillText(formato(x), px(x)-10, py(0)+20);
+ctx.fillText(formato(y), px(0)-30, py(y)+5);
+}
+
+// Etiquetas Ejes
+ctx.fillStyle = "#0f172a"; ctx.font = "bold 15px Arial";
+ctx.fillText("x₁", px(maxX)-15, py(0)+35);
+ctx.fillText("x₂", px(0)-30, py(maxY)-10);
+
+// Dibujar Rectas
+const colores = ["#2563eb", "#dc2626", "#16a34a", "#9333ea"];
+restricciones.forEach((r,i) => {
+ctx.strokeStyle = colores[i%colores.length]; ctx.lineWidth = 2;
+let recta = [];
+if (r.b !== 0) { recta.push({x:0, y:r.c/r.b}); recta.push({x:maxX, y:(r.c-r.a*maxX)/r.b}); }
+if (r.a !== 0) { recta.push({x:r.c/r.a, y:0}); recta.push({x:(r.c-r.b*maxY)/r.a, y:maxY}); }
+
+// Filtrar puntos dentro del gráfico
+recta = recta.filter(p => p.x >= -1 && p.x <= maxX+1 && p.y >= -1 && p.y <= maxY+1);
+
+if (recta.length >= 2) {
+ctx.beginPath();
+let p1 = recta[0], p2 = recta[1];
+ctx.moveTo(px(p1.x), py(p1.y));
+ctx.lineTo(px(p2.x), py(p2.y));
+ctx.stroke();
+}
+});
+
+// Sombrear Región Factible
+if (puntos.length >= 3) {
+ctx.beginPath();
+ctx.moveTo(px(puntos[0].x), py(puntos[0].y));
+for (let i=1; i<puntos.length; i++) ctx.lineTo(px(puntos[i].x), py(puntos[i].y));
+ctx.closePath();
+ctx.fillStyle = "rgba(37,99,235,0.10)"; ctx.fill();
+}
+
+// Dibujar Vértices
+puntos.forEach((p,i) => {
+ctx.beginPath();
+ctx.arc(px(p.x), py(p.y), 5, 0, Math.PI*2);
+ctx.fillStyle = (mejor && Math.abs(p.x-mejor.x)<1e-7 && Math.abs(p.y-mejor.y)<1e-7) ? "#16a34a" : "#0f172a";
+ctx.fill();
+
+ctx.fillStyle = "#0f172a"; ctx.font = "bold 13px Arial";
+ctx.fillText(`${p.letra} (${formato(p.x)}, ${formato(p.y)})`, px(p.x)+10, py(p.y)-10);
+});
+}
+</script>
+</body>
+</html>

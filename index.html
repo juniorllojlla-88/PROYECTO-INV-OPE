@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investigación Operativa - UPEA</title>
+
+<!-- Fuentes de Google -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+min-height: 100vh;
+font-family: 'Inter', sans-serif;
+background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+color: #f8fafc;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+}
+
+.overlay {
+width: 100%;
+max-width: 900px;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid rgba(255, 255, 255, 0.08);
+backdrop-filter: blur(10px);
+border-radius: 24px;
+padding: 40px 30px;
+box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+font-family: 'Poppins', sans-serif;
+font-size: clamp(24px, 4vw, 36px);
+font-weight: 700;
+line-height: 1.2;
+color: #ffffff;
+margin-bottom: 10px;
+letter-spacing: -0.5px;
+}
+
+.materia {
+font-family: 'Poppins', sans-serif;
+font-size: clamp(18px, 3vw, 24px);
+font-weight: 600;
+color: #38bdf8;
+margin-bottom: 25px;
+letter-spacing: 0.5px;
+text-transform: uppercase;
+}
+
+/* --- ESCUDO UPEA --- */
+.escudo-container {
+margin: 0 0 30px 0;
+width: 130px;
+height: 130px;
+border-radius: 50%;
+background: #ffffff;
+display: flex;
+justify-content: center;
+align-items: center;
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+border: 4px solid rgba(56, 189, 248, 0.4);
+overflow: hidden;
+padding: 8px;
+}
+
+.escudo {
+width: 100%;
+height: 100%;
+object-fit: contain;
+}
+
+/* --- INTEGRANTES --- */
+.nombres {
+margin-bottom: 40px;
+width: 100%;
+max-width: 650px;
+}
+
+.nombres strong {
+font-family: 'Poppins', sans-serif;
+font-size: 14px;
+letter-spacing: 1px;
+color: #94a3b8;
+text-transform: uppercase;
+display: block;
+margin-bottom: 15px;
+}
+
+.lista-integrantes {
+display: flex;
+flex-direction: column;
+gap: 10px;
+text-align: left;
+font-size: 15px;
+color: #cbd5e1;
+}
+
+.lista-integrantes div {
+display: flex;
+align-items: center;
+gap: 12px;
+background: rgba(255, 255, 255, 0.04);
+padding: 10px 18px;
+border-radius: 10px;
+border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.lista-integrantes span {
+color: #38bdf8;
+font-weight: 700;
+min-width: 30px;
+display: inline-block;
+}
+
+/* --- BOTONES MODIFICADOS --- */
+.botones {
+display: flex;
+justify-content: center;
+gap: 20px;
+flex-wrap: wrap;
+width: 100%;
+}
+
+.btn {
+font-family: 'Poppins', sans-serif;
+text-decoration: none;
+font-size: 16px;
+font-weight: 600;
+color: #ffffff;
+padding: 15px 40px;
+border-radius: 8px; /* Bordes más rectangulares */
+background: rgba(255, 255, 255, 0.08); /* Fondo más sólido */
+border: 2px solid rgba(56, 189, 248, 0.3); /* Borde celeste sutil */
+transition: all 0.3s ease;
+display: flex;
+align-items: center;
+justify-content: center;
+min-width: 220px;
+letter-spacing: 1px;
+}
+
+.btn:hover {
+background: #38bdf8;
+color: #0f172a;
+border-color: #38bdf8;
+transform: translateY(-3px);
+box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+}
+
+/* --- RESPONSIVO --- */
+@media(max-width: 600px) {
+.overlay {
+padding: 30px 20px;
+}
+
+.lista-integrantes {
+font-size: 14px;
+}
+
+.botones {
+flex-direction: column;
+align-items: center;
+}
+
+.btn {
+width: 100%;
+max-width: 300px;
+}
+}
+</style>
+
+<style id="visual-refresh-v2">
+
+/* REDISEÑO VISUAL V2 — solo estilos */
+:root{--accent:#38bdf8;--accent2:#22d3ee;--surface:#111d31;--border:rgba(125,211,252,.2)}
+body{background:radial-gradient(ellipse at 50% 0%,rgba(14,165,233,.20),transparent 45%),radial-gradient(ellipse at 100% 85%,rgba(34,211,238,.08),transparent 35%),#070e1b!important;padding:24px!important}
+.overlay{position:relative!important;max-width:900px!important;padding:clamp(25px,5vw,58px)!important;background:linear-gradient(145deg,rgba(18,34,55,.96),rgba(10,20,35,.92))!important;border:1px solid rgba(56,189,248,.25)!important;border-radius:26px!important;box-shadow:0 25px 80px rgba(0,0,0,.55),0 0 35px rgba(14,165,233,.08)!important;overflow:hidden!important}
+.overlay:before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,#38bdf8,transparent);opacity:.8}
+h1{font-size:clamp(22px,4vw,34px)!important;letter-spacing:-.045em!important;text-shadow:0 0 25px rgba(56,189,248,.15)}
+.materia{font-size:clamp(16px,2.8vw,22px)!important;letter-spacing:.14em!important;color:#67e8f9!important}
+.escudo-container{width:150px!important;height:150px!important;margin:28px auto!important;background:#fff!important;border:3px solid #38bdf8!important;box-shadow:0 0 0 9px rgba(56,189,248,.06),0 0 35px rgba(56,189,248,.18)!important}
+.nombres{width:100%!important;margin-top:12px!important}.nombres strong{display:block;margin-bottom:18px!important;letter-spacing:.22em!important;color:#7dd3fc!important;font-size:12px!important}
+.lista-integrantes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;width:100%!important}
+.lista-integrantes div{display:flex!important;align-items:center!important;gap:12px!important;text-align:left!important;padding:15px 17px!important;background:linear-gradient(110deg,rgba(56,189,248,.07),rgba(255,255,255,.02))!important;border:1px solid rgba(148,163,184,.16)!important;border-radius:13px!important;font-size:14px!important}
+.lista-integrantes div span{display:grid!important;place-items:center!important;flex:0 0 30px!important;height:30px!important;border-radius:9px!important;background:rgba(56,189,248,.12)!important;color:#7dd3fc!important;font-size:12px!important;font-weight:700!important}
+.botones{display:flex!important;gap:14px!important;justify-content:center!important;flex-wrap:wrap!important;margin-top:28px!important}
+.btn{display:flex!important;align-items:center!important;justify-content:center!important;min-width:220px!important;padding:15px 22px!important;background:linear-gradient(135deg,rgba(14,165,233,.17),rgba(8,145,178,.07))!important;border:1px solid rgba(56,189,248,.42)!important;border-radius:12px!important;color:#e0f2fe!important;font-weight:600!important;letter-spacing:.04em!important;text-decoration:none!important;box-shadow:inset 0 1px rgba(255,255,255,.05)!important}
+.btn:hover{background:linear-gradient(135deg,#0ea5e9,#0891b2)!important;color:#04121e!important;box-shadow:0 8px 30px rgba(14,165,233,.25)!important;transform:translateY(-3px)!important}
+@media(max-width:600px){.lista-integrantes{grid-template-columns:1fr!important}.btn{width:100%!important;min-width:0!important}.overlay{padding:24px 18px!important}}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>UNIVERSIDAD PÚBLICA DE EL ALTO</h1>
+
+<div class="materia">Investigación Operativa</div>
+
+<!-- ESCUDO DE INGENIERÍA DE SISTEMAS -->
+<div class="escudo-container">
+<img src="https://inscripcionessistemas.upea.bo/assets/frontend/educomp/v2.1/images/escudo.png" alt="Escudo Ingeniería de Sistemas UPEA" class="escudo">
+</div>
+
+<div class="nombres">
+<strong>INTEGRANTES</strong>
+
+<div class="lista-integrantes">
+<div><span>3</span> Aliaga Loza Herlan Antonio</div>
+<div><span>9</span> Calle Colque Jhonathan</div>
+<div><span>21</span> Elba Luz Condo Sanchez</div>
+<div><span>30</span> Gomez Chacon Ruddy Limber</div>
+<div><span>34</span> Llojlla Capcha Junior Herlan</div>
+</div>
+</div>
+
+<div class="botones">
+<a href="GRAFICO.html" class="btn">
+MÉTODO GRÁFICO
+</a>
+<a href="3D.html" class="btn">
+3 VARIABLES
+</a>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programación Lineal de 3 Variables</title>
+
+<!-- Plotly -->
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+min-height: 100vh;
+font-family: 'Inter', sans-serif;
+background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+color: #f8fafc;
+padding: 25px;
+}
+
+.container {
+max-width: 1200px;
+margin: auto;
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid rgba(255, 255, 255, 0.08);
+backdrop-filter: blur(10px);
+padding: 30px;
+border-radius: 24px;
+box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+font-family: 'Poppins', sans-serif;
+text-align: center;
+color: #ffffff;
+margin-bottom: 25px;
+letter-spacing: -0.5px;
+font-size: clamp(22px, 4vw, 32px);
+}
+
+h3 {
+font-family: 'Poppins', sans-serif;
+color: #38bdf8;
+margin-top: 25px;
+margin-bottom: 15px;
+text-transform: uppercase;
+font-size: 14px;
+letter-spacing: 1px;
+border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+padding-bottom: 8px;
+}
+
+input, select, button {
+padding: 10px;
+border-radius: 8px;
+border: 1px solid rgba(255, 255, 255, 0.15);
+background: rgba(0, 0, 0, 0.2);
+color: #ffffff;
+font-family: 'Inter', sans-serif;
+font-size: 14px;
+transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+outline: none;
+border-color: #38bdf8;
+box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+input { width: 100%; text-align: center; }
+select { background: #1e293b; }
+select option { background: #1e293b; color: white; }
+
+button {
+cursor: pointer;
+font-weight: 600;
+font-family: 'Poppins', sans-serif;
+}
+button:hover { transform: translateY(-2px); }
+
+.btn-inicio {
+background: rgba(255, 255, 255, 0.05);
+color: white;
+border: 1px solid rgba(255, 255, 255, 0.15);
+padding: 10px 20px;
+border-radius: 10px;
+}
+.btn-inicio:hover { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+/* --- SECCIÓN 1: INGRESO DE DATOS --- */
+.ingreso-box {
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid rgba(255, 255, 255, 0.08);
+padding: 20px;
+border-radius: 12px;
+margin-bottom: 20px;
+}
+
+.obj-row {
+display: grid;
+grid-template-columns: 110px 40px 1fr 40px 1fr 40px 1fr 40px;
+gap: 10px;
+align-items: center;
+margin-bottom: 20px;
+}
+
+.rest-row {
+display: grid;
+grid-template-columns: 25px 1fr 30px 1fr 30px 1fr 30px 70px 1fr 40px;
+gap: 8px;
+align-items: center;
+margin-bottom: 12px;
+}
+
+.btn-add-rest {
+width: 100%;
+padding: 12px;
+background: transparent;
+border: 2px dashed rgba(255, 255, 255, 0.2);
+color: #cbd5e1;
+border-radius: 8px;
+margin-top: 15px;
+transition: 0.3s;
+}
+.btn-add-rest:hover { border-color: #38bdf8; color: #38bdf8; }
+
+.btn-eliminar {
+background: rgba(239, 68, 68, 0.2);
+color: #ef4444;
+border: 1px solid rgba(239, 68, 68, 0.4);
+padding: 8px;
+border-radius: 6px;
+}
+.btn-eliminar:hover { background: #ef4444; color: white; }
+
+.vars-box {
+background: rgba(56, 189, 248, 0.05);
+border: 1px solid rgba(56, 189, 248, 0.15);
+padding: 12px;
+border-radius: 8px;
+margin-top: 15px;
+text-align: center;
+font-size: 14px;
+color: #cbd5e1;
+}
+
+.actions-row {
+display: flex;
+gap: 15px;
+margin-top: 20px;
+}
+
+.btn-calcular {
+flex: 2;
+background: #22c55e;
+color: white;
+border: none;
+padding: 14px;
+font-size: 16px;
+border-radius: 8px;
+font-weight: bold;
+}
+.btn-calcular:hover { background: #16a34a; }
+
+.btn-limpiar {
+flex: 1;
+background: #ef4444;
+color: white;
+border: none;
+padding: 14px;
+font-size: 16px;
+border-radius: 8px;
+font-weight: bold;
+}
+.btn-limpiar:hover { background: #dc2626; }
+
+/* --- SECCIÓN 2: GRÁFICO --- */
+.grafico-box {
+background: #ffffff;
+border-radius: 14px;
+padding: 10px;
+margin-top: 15px;
+margin-bottom: 30px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+position: relative;
+}
+
+#grafico3d {
+width: 100%;
+height: 500px;
+}
+
+/* --- SECCIÓN 3: VÉRTICES Y EVALUACIÓN --- */
+.tabla-vertices {
+width: 100%;
+border-collapse: collapse;
+margin-top: 15px;
+border-radius: 10px;
+overflow: hidden;
+background: rgba(0,0,0,0.1);
+}
+
+.tabla-vertices th, .tabla-vertices td {
+padding: 12px;
+text-align: center;
+border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+color: #e2e8f0;
+font-size: 14px;
+}
+
+.tabla-vertices th {
+background: rgba(0, 0, 0, 0.3);
+font-family: 'Poppins', sans-serif;
+color: #94a3b8;
+font-size: 13px;
+text-transform: uppercase;
+}
+
+.tabla-vertices .fila-optima {
+background: rgba(234, 179, 8, 0.2); /* Amarillo suave */
+color: #fef08a;
+font-weight: bold;
+}
+
+/* --- SECCIÓN 4: RESULTADO ÓPTIMO --- */
+.resultado-optimo {
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid rgba(255, 255, 255, 0.08);
+padding: 20px;
+border-radius: 12px;
+margin-top: 20px;
+}
+
+.box-valores {
+background: rgba(34, 197, 94, 0.1);
+border: 1px solid rgba(34, 197, 94, 0.3);
+border-radius: 8px;
+padding: 20px;
+text-align: center;
+margin-bottom: 15px;
+}
+
+.box-valores p {
+font-size: 20px;
+margin: 5px 0;
+color: #dcfce7;
+font-weight: bold;
+}
+
+.zmax-box {
+background: #6d28d9; /* Morado */
+color: white;
+padding: 10px 20px;
+border-radius: 6px;
+display: inline-block;
+font-size: 20px;
+font-weight: bold;
+margin-top: 10px;
+}
+
+.checks-validacion {
+font-family: monospace;
+font-size: 14px;
+color: #4ade80;
+line-height: 1.8;
+padding-left: 10px;
+}
+
+@media(max-width: 800px) {
+.obj-row { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 5px; }
+.obj-row div:nth-child(even) { display: none; } 
+.obj-row div:nth-child(1) { grid-column: span 4; }
+
+.rest-row { grid-template-columns: 20px 1fr 20px 1fr 20px 1fr 50px 1fr 30px; gap: 4px; }
+.rest-row div:nth-child(even) { display: none; }
+}
+</style>
+
+<style id="visual-refresh-v2">
+
+/* REDISEÑO VISUAL V2 — solo estilos */
+:root{--accent:#38bdf8;--accent2:#22d3ee;--line:rgba(125,211,252,.19)}
+body{background:radial-gradient(ellipse at 10% 0%,rgba(14,165,233,.18),transparent 38%),radial-gradient(ellipse at 95% 90%,rgba(34,211,238,.08),transparent 36%),#070e1b!important;padding:clamp(12px,3vw,28px)!important}
+.container{max-width:1240px!important;padding:clamp(18px,3.6vw,38px)!important;background:linear-gradient(145deg,rgba(17,30,49,.97),rgba(9,18,32,.96))!important;border:1px solid rgba(56,189,248,.22)!important;border-radius:24px!important;box-shadow:0 24px 75px rgba(0,0,0,.52),0 0 35px rgba(56,189,248,.06)!important;position:relative!important;overflow:hidden!important}
+.container:before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,#38bdf8,transparent)}
+h1,h2{font-weight:700!important;letter-spacing:-.035em!important}h1{font-size:clamp(22px,3.6vw,32px)!important;text-shadow:0 0 24px rgba(56,189,248,.12)}
+.ingreso-box,.restriction-row,.resultado-optimo,.box-valores,.vars-box{background:linear-gradient(145deg,rgba(24,42,66,.8),rgba(12,23,39,.72))!important;border:1px solid rgba(148,163,184,.15)!important;border-radius:16px!important;box-shadow:inset 0 1px rgba(255,255,255,.025)!important}
+.ingreso-box{padding:20px!important;margin-top:18px!important}
+button,.btn-inicio,.btn-calcular,.btn-limpiar,.btn-add-rest,.btn-eliminar{min-height:40px!important;border-radius:11px!important;font-weight:600!important;transition:all .18s ease!important}
+.btn-inicio{background:rgba(56,189,248,.09)!important;border:1px solid rgba(56,189,248,.32)!important;color:#bae6fd!important;padding:10px 16px!important}
+.btn-calcular{background:linear-gradient(135deg,#38bdf8,#22d3ee)!important;color:#07111f!important;box-shadow:0 7px 22px rgba(56,189,248,.16)!important}
+.btn-limpiar{background:rgba(239,68,68,.12)!important;border:1px solid rgba(239,68,68,.25)!important;color:#fecaca!important}
+.btn-add-rest{background:rgba(56,189,248,.07)!important;border:1px dashed rgba(56,189,248,.32)!important;color:#bae6fd!important;padding:9px 14px!important}
+button:hover,.btn-inicio:hover,.btn-calcular:hover,.btn-limpiar:hover,.btn-add-rest:hover{transform:translateY(-2px)!important;filter:brightness(1.08)!important}
+input,select{min-height:40px!important;background:#0a1424!important;border:1px solid rgba(148,163,184,.23)!important;border-radius:10px!important;color:#f8fafc!important;padding:9px 12px!important}
+input:focus,select:focus{outline:none!important;border-color:#38bdf8!important;box-shadow:0 0 0 3px rgba(56,189,248,.12)!important}
+.vars-box{background:rgba(56,189,248,.055)!important;border-color:rgba(56,189,248,.18)!important;padding:14px!important}
+.grafico-box{background:#0b1525!important;border:1px solid rgba(56,189,248,.2)!important;border-radius:16px!important;overflow:hidden!important;padding:12px!important}
+table{border-collapse:separate!important;border-spacing:0!important;border-radius:12px!important;overflow:hidden!important}th{background:rgba(56,189,248,.1)!important;color:#bae6fd!important}td,th{border-color:rgba(148,163,184,.15)!important;padding:11px 12px!important}tr.fila-optima{background:rgba(34,197,94,.10)!important}
+.resultado-optimo{padding:18px!important;background:linear-gradient(145deg,rgba(22,101,52,.12),rgba(12,23,39,.75))!important;border-color:rgba(34,197,94,.3)!important}
+.box-valores{padding:15px!important;border-color:rgba(34,197,94,.25)!important}
+@media(max-width:650px){.container{padding:16px!important}.ingreso-box{padding:14px!important}table{font-size:12px!important}th,td{padding:8px!important}}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div style="text-align:right; margin-bottom:15px;">
+<a href="index.html"><button type="button" class="btn-inicio">VOLVER AL INICIO</button></a>
+</div>
+
+<h1>Programación Lineal de 3 Variables</h1>
+
+<!-- 1. INGRESO DE DATOS -->
+<div class="ingreso-box">
+<h3>1. Ingreso de Datos</h3>
+
+<div class="obj-row">
+<select id="tipo">
+<option value="MAX">Maximizar</option>
+<option value="MIN">Minimizar</option>
+</select>
+<span>Z =</span>
+<input type="number" id="c1" value="4" step="any" required>
+<span>x₁ +</span>
+<input type="number" id="c2" value="5" step="any" required>
+<span>x₂ +</span>
+<input type="number" id="c3" value="7" step="any" required>
+<span>x₃</span>
+</div>
+
+<div id="restricciones-container"></div>
+
+<button type="button" class="btn-add-rest" onclick="agregarRestriccion()">+ Agregar restricción</button>
+
+<div class="vars-box">
+x₁, x₂, x₃ ≥ 0
+</div>
+
+<div class="actions-row">
+<button type="button" class="btn-calcular" onclick="resolver()">CALCULAR</button>
+<button type="button" class="btn-limpiar" onclick="limpiar()">LIMPIAR</button>
+</div>
+</div>
+
+<!-- 2. GRÁFICA 3D -->
+<div id="seccion-grafico" style="display:none;">
+<h3>2. Gráfica 3D - Planos y Región Factible</h3>
+<div class="grafico-box">
+<div id="grafico3d"></div>
+</div>
+</div>
+
+<!-- 3. VÉRTICES Y EVALUACIÓN -->
+<div id="seccion-vertices" style="display:none;">
+<h3>3. Vértices y Evaluación</h3>
+<table class="tabla-vertices" id="tabla-vertices">
+<thead>
+<tr><th>N.º</th><th>Vértice</th><th>Z</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<!-- 4. RESULTADO ÓPTIMO -->
+<div id="seccion-resultado" style="display:none;">
+<h3>4. Resultado Óptimo</h3>
+<div class="resultado-optimo">
+<div class="box-valores" id="box-valores"></div>
+<div class="checks-validacion" id="checks-validacion"></div>
+</div>
+</div>
+
+</div>
+<script>
+// Configuración
+let idRestriccion = 0;
+const ejemplosRestricciones = [
+{a:2, b:1, d:1, signo:"<=", c:15},
+{a:1, b:2, d:1, signo:"<=", c:15},
+{a:3, b:1, d:2, signo:"<=", c:15}
+];
+
+function agregarRestriccion(a=1, b=1, d=1, signo="<=", c=10) {
+idRestriccion++;
+const container = document.getElementById("restricciones-container");
+const div = document.createElement("div");
+div.className = "rest-row";
+div.id = `res_${idRestriccion}`;
+div.innerHTML = `
+<div style="color:#94a3b8;">${idRestriccion})</div>
+<input type="number" id="A_${idRestriccion}" value="${a}" step="any" required>
+<span>x₁ +</span>
+<input type="number" id="B_${idRestriccion}" value="${b}" step="any" required>
+<span>x₂ +</span>
+<input type="number" id="D_${idRestriccion}" value="${d}" step="any" required>
+<span>x₃</span>
+<select id="signo_${idRestriccion}">
+<option value="<=" ${signo==='<='?'selected':''}>≤</option>
+<option value=">=" ${signo==='>='?'selected':''}>≥</option>
+</select>
+<input type="number" id="C_${idRestriccion}" value="${c}" step="any" required>
+<button type="button" class="btn-eliminar" onclick="eliminarRestriccion(${idRestriccion})">X</button>
+`;
+container.appendChild(div);
+}
+
+function eliminarRestriccion(id) {
+const div = document.getElementById(`res_${id}`);
+if (div) div.remove();
+reordenarNumeros();
+}
+
+function reordenarNumeros() {
+const rows = document.querySelectorAll('.rest-row');
+rows.forEach((row, index) => {
+row.children[0].innerText = (index + 1) + ")";
+});
+}
+
+function limpiar() {
+document.getElementById("restricciones-container").innerHTML = "";
+idRestriccion = 0;
+document.getElementById("c1").value = 1;
+document.getElementById("c2").value = 1;
+document.getElementById("c3").value = 1;
+
+ejemplosRestricciones.forEach(r => agregarRestriccion(r.a, r.b, r.d, r.signo, r.c));
+
+document.getElementById("seccion-grafico").style.display = "none";
+document.getElementById("seccion-vertices").style.display = "none";
+document.getElementById("seccion-resultado").style.display = "none";
+Plotly.purge("grafico3d");
+}
+
+// Inicializar con el ejemplo de la imagen
+ejemplosRestricciones.forEach(r => agregarRestriccion(r.a, r.b, r.d, r.signo, r.c));
+
+
+/* =========================================
+MATEMÁTICAS
+========================================= */
+function resolverSistema(matriz) {
+const M = matriz.map(f => f.slice());
+const n = 3;
+for (let i = 0; i < n; i++) {
+let pivote = i;
+for (let j = i+1; j < n; j++) {
+if (Math.abs(M[j][i]) > Math.abs(M[pivote][i])) pivote = j;
+}
+[M[i], M[pivote]] = [M[pivote], M[i]];
+if (Math.abs(M[i][i]) < 1e-10) return null;
+const valor = M[i][i];
+for (let k = i; k <= n; k++) M[i][k] /= valor;
+for (let j = 0; j < n; j++) {
+if (j === i) continue;
+const factor = M[j][i];
+for (let k = i; k <= n; k++) M[j][k] -= factor*M[i][k];
+}
+}
+return { x: M[0][3], y: M[1][3], z: M[2][3] };
+}
+
+function esFactible(p, restricciones) {
+if (p.x < -1e-7 || p.y < -1e-7 || p.z < -1e-7) return false;
+for (const r of restricciones) {
+const valor = r.a*p.x + r.b*p.y + r.d*p.z;
+if (r.signo === "<=" && valor > r.c + 1e-7) return false;
+if (r.signo === ">=" && valor < r.c - 1e-7) return false;
+}
+return true;
+}
+
+function agregarPuntoUnico(puntos, p) {
+if (!p || !isFinite(p.x) || !isFinite(p.y) || !isFinite(p.z)) return;
+const existe = puntos.some(q => Math.abs(q.x-p.x) < 1e-6 && Math.abs(q.y-p.y) < 1e-6 && Math.abs(q.z-p.z) < 1e-6);
+if (!existe) puntos.push(p);
+}
+
+function formato(n) { return Number(n.toFixed(2)).toString(); }
+
+
+/* =========================================
+RESOLVER
+========================================= */
+function resolver() {
+const tipo = document.getElementById("tipo").value;
+const c1 = parseFloat(document.getElementById("c1").value);
+const c2 = parseFloat(document.getElementById("c2").value);
+const c3 = parseFloat(document.getElementById("c3").value);
+
+let restricciones = [];
+document.querySelectorAll('.rest-row').forEach(row => {
+const id = row.id.split('_')[1];
+restricciones.push({
+a: parseFloat(document.getElementById(`A_${id}`).value),
+b: parseFloat(document.getElementById(`B_${id}`).value),
+d: parseFloat(document.getElementById(`D_${id}`).value),
+signo: document.getElementById(`signo_${id}`).value,
+c: parseFloat(document.getElementById(`C_${id}`).value)
+});
+});
+
+const planos = [
+...restricciones,
+{a:1, b:0, d:0, signo:">=", c:0},
+{a:0, b:1, d:0, signo:">=", c:0},
+{a:0, b:0, d:1, signo:">=", c:0}
+];
+
+let puntos = [];
+for (let i = 0; i < planos.length; i++) {
+for (let j = i + 1; j < planos.length; j++) {
+for (let k = j + 1; k < planos.length; k++) {
+const p = resolverSistema([
+[planos[i].a, planos[i].b, planos[i].d, planos[i].c],
+[planos[j].a, planos[j].b, planos[j].d, planos[j].c],
+[planos[k].a, planos[k].b, planos[k].d, planos[k].c]
+]);
+if (p && esFactible(p, restricciones)) agregarPuntoUnico(puntos, p);
+}
+}
+}
+
+if (puntos.length === 0) {
+alert("No se encontraron vértices factibles. Revise las restricciones.");
+return;
+}
+
+// Evaluar y ordenar
+puntos.forEach(p => { p.valor = c1*p.x + c2*p.y + c3*p.z; });
+puntos.sort((a, b) => (a.x - b.x) || (a.y - b.y) || (a.z - b.z));
+
+let mejor = puntos[0];
+for (const p of puntos) {
+if (tipo === "MAX" && p.valor > mejor.valor) mejor = p;
+if (tipo === "MIN" && p.valor < mejor.valor) mejor = p;
+}
+
+// Mostrar Secciones
+document.getElementById("seccion-grafico").style.display = "block";
+document.getElementById("seccion-vertices").style.display = "block";
+document.getElementById("seccion-resultado").style.display = "block";
+
+// 3. Tabla de Vértices
+let tbody = document.querySelector("#tabla-vertices tbody");
+tbody.innerHTML = "";
+puntos.forEach((p, i) => {
+const esMejor = Math.abs(p.valor - mejor.valor) < 1e-7;
+tbody.innerHTML += `
+<tr class="${esMejor ? 'fila-optima' : ''}">
+<td>${i+1}</td>
+<td>(${formato(p.x)}, ${formato(p.y)}, ${formato(p.z)})</td>
+<td>${formato(p.valor)}</td>
+</tr>
+`;
+});
+
+// 4. Resultado Óptimo
+const tipoLetra = tipo === "MAX" ? "Zmáx" : "Zmín";
+document.getElementById("box-valores").innerHTML = `
+<p>x₁ = ${formato(mejor.x)}</p>
+<p>x₂ = ${formato(mejor.y)}</p>
+<p>x₃ = ${formato(mejor.z)}</p>
+<div class="zmax-box">${tipoLetra} = ${formato(mejor.valor)}</div>
+`;
+
+// Validaciones
+let validacionesHTML = "";
+restricciones.forEach((r, i) => {
+const val = r.a*mejor.x + r.b*mejor.y + r.d*mejor.z;
+const ok = (r.signo === "<=" && val <= r.c + 1e-7) || (r.signo === ">=" && val >= r.c - 1e-7);
+validacionesHTML += `<div>${ok ? '✔' : '✖'} ${r.a}(${formato(mejor.x)}) + ${r.b}(${formato(mejor.y)}) + ${r.d}(${formato(mejor.z)}) = ${formato(val)} ${r.signo} ${r.c}</div>`;
+});
+validacionesHTML += `<div>✔ ${formato(mejor.x)}, ${formato(mejor.y)}, ${formato(mejor.z)} ≥ 0</div>`;
+document.getElementById("checks-validacion").innerHTML = validacionesHTML;
+
+dibujarGrafico3D(restricciones, puntos, mejor);
+}
+
+
+/* =========================================
+GRÁFICO 3D
+========================================= */
+function dibujarGrafico3D(restricciones, puntos, mejor) {
+const trazas = [];
+let maxX = 10, maxY = 10, maxZ = 10;
+
+puntos.forEach(p => {
+maxX = Math.max(maxX, p.x * 1.2);
+maxY = Math.max(maxY, p.y * 1.2);
+maxZ = Math.max(maxZ, p.z * 1.2);
+});
+restricciones.forEach(r => {
+if (r.a !== 0) maxX = Math.max(maxX, (r.c / r.a) * 1.1);
+if (r.b !== 0) maxY = Math.max(maxY, (r.c / r.b) * 1.1);
+if (r.d !== 0) maxZ = Math.max(maxZ, (r.c / r.d) * 1.1);
+});
+maxX = Math.ceil(maxX/5)*5; maxY = Math.ceil(maxY/5)*5; maxZ = Math.ceil(maxZ/5)*5;
+
+const coloresPlanos = [
+'rgba(56, 189, 248, 0.3)', 'rgba(244, 114, 182, 0.3)',
+'rgba(34, 197, 94, 0.3)', 'rgba(250, 204, 21, 0.3)',
+'rgba(168, 85, 247, 0.3)'
+];
+
+// Planos
+const n = 20;
+restricciones.forEach((r, i) => {
+if (r.d === 0) return;
+let X = [], Y = [], Z = [];
+for (let j = 0; j <= n; j++) {
+const x = (j / n) * maxX;
+let filaY = [], filaZ = [];
+for (let k = 0; k <= n; k++) {
+const y = (k / n) * maxY;
+let z = (r.c - r.a * x - r.b * y) / r.d;
+filaY.push(y); filaZ.push(z);
+}
+X.push(Array(n + 1).fill(x)); Y.push(filaY); Z.push(filaZ);
+}
+trazas.push({
+type: 'surface', x: X, y: Y, z: Z, name: `R${i+1}`,
+opacity: 0.5, showscale: false,
+colorscale: [[0, coloresPlanos[i % coloresPlanos.length]], [1, coloresPlanos[i % coloresPlanos.length]]],
+hoverinfo: 'name', showlegend: true
+});
+});
+
+// Aristas
+if (puntos.length > 1) {
+let lineasX = [], lineasY = [], lineasZ = [];
+for (let i = 0; i < puntos.length; i++) {
+for (let j = i + 1; j < puntos.length; j++) {
+const p1 = puntos[i], p2 = puntos[j];
+let comparten = false;
+restricciones.forEach(r => {
+const v1 = r.a*p1.x + r.b*p1.y + r.d*p1.z;
+const v2 = r.a*p2.x + r.b*p2.y + r.d*p2.z;
+if (Math.abs(v1 - r.c) < 1e-5 && Math.abs(v2 - r.c) < 1e-5) comparten = true;
+});
+if (Math.abs(p1.x) < 1e-5 && Math.abs(p2.x) < 1e-5) comparten = true;
+if (Math.abs(p1.y) < 1e-5 && Math.abs(p2.y) < 1e-5) comparten = true;
+if (Math.abs(p1.z) < 1e-5 && Math.abs(p2.z) < 1e-5) comparten = true;
+
+if (comparten) {
+lineasX.push(p1.x, p2.x, null);
+lineasY.push(p1.y, p2.y, null);
+lineasZ.push(p1.z, p2.z, null);
+}
+}
+}
+trazas.push({
+type: 'scatter3d', mode: 'lines', x: lineasX, y: lineasY, z: lineasZ,
+line: { color: '#0f172a', width: 3 }, name: 'Aristas', hoverinfo: 'none', showlegend: false
+});
+}
+
+// Punto "P" en el centro (opcional, simula la región)
+let cx = puntos.reduce((s,p)=>s+p.x,0)/puntos.length;
+let cy = puntos.reduce((s,p)=>s+p.y,0)/puntos.length;
+let cz = puntos.reduce((s,p)=>s+p.z,0)/puntos.length;
+trazas.push({
+type: 'scatter3d', mode: 'text',
+x: [cx], y: [cy], z: [cz], text: ['P'], textfont: { color: '#6d28d9', size: 20, weight: 'bold' },
+showlegend: false, hoverinfo: 'none'
+});
+
+// Vértices
+trazas.push({
+type: 'scatter3d', mode: 'markers+text',
+x: puntos.map(p => p.x), y: puntos.map(p => p.y), z: puntos.map(p => p.z),
+text: puntos.map((p, i) => (Math.abs(p.valor - mejor.valor) < 1e-7) ? '' : ''),
+marker: { size: 5, color: '#ef4444', line: {color: '#991b1b', width:1} },
+name: 'Vértices', hoverinfo: 'x+y+z', showlegend: true
+});
+
+// Óptimo
+trazas.push({
+type: 'scatter3d', mode: 'markers+text',
+x: [mejor.x], y: [mejor.y], z: [mejor.z],
+text: [`Solución Óptima<br>(${formato(mejor.x)}, ${formato(mejor.y)}, ${formato(mejor.z)})<br>Z = ${formato(mejor.valor)}`],
+textposition: 'top center', textfont: { color: '#000', size: 12 },
+marker: { size: 15, color: '#fbbf24', symbol: 'star', line: { color: '#b45309', width: 2 } },
+name: 'Óptimo', showlegend: true
+});
+
+const layout = {
+scene: {
+xaxis: { title: 'x₁', range: [0, maxX], gridcolor: '#e2e8f0', backgroundcolor: '#f8fafc' },
+yaxis: { title: 'x₂', range: [0, maxY], gridcolor: '#e2e8f0', backgroundcolor: '#f8fafc' },
+zaxis: { title: 'x₃', range: [0, maxZ], gridcolor: '#e2e8f0', backgroundcolor: '#f8fafc' },
+aspectmode: 'manual', aspectratio: { x: 1, y: 1, z: 1 }
+},
+paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+margin: { l: 0, r: 0, b: 0, t: 0 },
+showlegend: true, legend: { x: 0, y: 1, bgcolor: 'rgba(255,255,255,0.8)', bordercolor: '#e2e8f0', borderwidth: 1 }
+};
+
+Plotly.newPlot('grafico3d', trazas, layout, { responsive: true, displaylogo: false });
+}
+</script>
+</body>
+</html>
